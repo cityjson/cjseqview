@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import geom_help
+from cjseq_utils import transform_vertices
 import polyscope as ps
 import json
 import sys
@@ -28,13 +29,7 @@ def main(lod_filter):
             if not( "type" in j and j["type"] == 'CityJSONFeature'):
                raise IOError("Line {} is not of type 'CityJSONFeature'.".format(lcount))
             #-- do the work
-            v = []
-            for each in j["vertices"]:
-                x = (each[0] * j1["transform"]["scale"][0]) + j1["transform"]["translate"][0]
-                y = (each[1] * j1["transform"]["scale"][1]) + j1["transform"]["translate"][1]
-                z = (each[2] * j1["transform"]["scale"][2]) + j1["transform"]["translate"][2]
-                v.append([x, y, z])
-            vs = np.asarray(v)
+            vs = transform_vertices(j["vertices"], j1)
             ts = []
             for co in j["CityObjects"]:
                 extract_surfaces(co, j, vs, ts, lod_filter)
