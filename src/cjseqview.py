@@ -54,7 +54,7 @@ def extract_surfaces(co, j, vs, ts, lod_filter):
     if 'geometry' in j['CityObjects'][co]:
         for geom in j['CityObjects'][co]['geometry']:
             if lod_filter is not None:
-                if geom["lod"] != lod_filter:
+                if geom.get("lod") != lod_filter:
                     continue
             if (geom['type'] == 'MultiSurface') or (geom['type'] == 'CompositeSurface'):
                 for i, face in enumerate(geom['boundaries']):
