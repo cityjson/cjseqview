@@ -49,8 +49,7 @@ def main(lod_filter):
                 vs2.append(vs[t[1]])
                 vs2.append(vs[t[2]])
                 i += 3
-            # name = "n_{}".format(lcount)
-            name = "{}".format(co)
+            name = "feature_{}".format(lcount)
             vs = np.asarray(vs2)
             ts = np.array(ts2, dtype=np.uint32).reshape((-1, 3))
             visualise_rr(vs, ts, name)
